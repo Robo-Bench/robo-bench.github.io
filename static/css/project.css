@@ -179,8 +179,8 @@ a:hover {
 }
 
 .project-intro {
-  padding-top: 44px;
-  padding-bottom: 38px;
+  padding-top: 20px;
+  padding-bottom: 24px;
   text-align: center;
 }
 
@@ -188,13 +188,13 @@ a:hover {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 14px;
+  padding: 4px 13px;
   border-radius: 999px;
   background: var(--accent-soft);
   border: 1px solid rgba(30, 70, 200, 0.2);
   color: var(--accent);
   font-family: var(--font-display);
-  font-size: 0.8125rem;
+  font-size: 0.79rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -206,35 +206,35 @@ a:hover {
 }
 
 .project-intro h1 {
-  margin: 14px 0 10px;
+  margin: 8px 0 6px;
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-size: clamp(2.15rem, 4.4vw, 3.15rem);
   font-weight: 800;
-  line-height: 1.06;
+  line-height: 1.05;
   letter-spacing: -0.035em;
   color: var(--ink);
 }
 
 .project-subtitle {
   max-width: 780px;
-  margin: 0 auto 22px;
+  margin: 0 auto 14px;
   font-family: var(--font-display);
-  font-size: clamp(1.08rem, 2vw, 1.32rem);
+  font-size: clamp(1.02rem, 1.8vw, 1.22rem);
   font-weight: 500;
-  line-height: 1.42;
+  line-height: 1.38;
   color: var(--ink-secondary);
 }
 
 .project-authors {
   list-style: none;
   padding: 0;
-  margin: 0 auto 10px;
+  margin: 0 auto 7px;
   max-width: 960px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 4px 14px;
-  font-size: 0.9375rem;
+  gap: 3px 13px;
+  font-size: 0.9rem;
   font-weight: 500;
   color: var(--ink);
 }
@@ -249,25 +249,25 @@ a:hover {
 .project-affiliations {
   list-style: none;
   padding: 0;
-  margin: 0 auto 6px;
+  margin: 0 auto 4px;
   max-width: 920px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 3px 16px;
-  font-size: 0.85rem;
+  gap: 2px 15px;
+  font-size: 0.825rem;
   color: var(--ink-secondary);
 }
 
 .author-roles {
-  margin: 0 0 18px;
-  font-size: 0.8125rem;
+  margin: 0 0 11px;
+  font-size: 0.79rem;
   color: var(--ink-muted);
 }
 
 .affiliation-logos {
-  margin: 0 auto 24px;
-  max-width: min(720px, 100%);
+  margin: 0 auto 15px;
+  max-width: min(630px, 100%);
   opacity: 0.92;
 }
 
@@ -276,8 +276,8 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: 9px;
+  margin-bottom: 10px;
 }
 
 .project-button {
@@ -340,10 +340,10 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 6px 20px;
-  font-size: 0.875rem;
+  gap: 6px 18px;
+  font-size: 0.845rem;
   font-weight: 500;
-  margin-bottom: 28px;
+  margin-bottom: 16px;
 }
 
 .project-secondary a {
@@ -358,9 +358,9 @@ a:hover {
 .metrics-strip {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 12px;
+  gap: 10px;
   margin: 0 auto;
-  max-width: 960px;
+  max-width: 940px;
   padding: 0;
 }
 
@@ -368,7 +368,7 @@ a:hover {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 14px 12px;
+  padding: 10px 10px;
   text-align: center;
   box-shadow: var(--shadow-sm);
 }
@@ -376,7 +376,7 @@ a:hover {
 .metric-card dd {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 1.55rem;
+  font-size: 1.4rem;
   font-weight: 700;
   letter-spacing: -0.03em;
   color: var(--ink);
@@ -384,8 +384,8 @@ a:hover {
 }
 
 .metric-card dt {
-  margin-top: 4px;
-  font-size: 0.78rem;
+  margin-top: 3px;
+  font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -457,9 +457,9 @@ a:hover {
   color: var(--ink-muted);
 }
 
-/* News */
+/* News — Bordered Scrollable Feed */
 .project-news {
-  padding: 30px 0;
+  padding: 26px 0 30px;
   border-bottom: 1px solid var(--border);
   background: var(--bg);
 }
@@ -473,8 +473,42 @@ a:hover {
 }
 
 .news-header .project-heading {
-  font-size: 1.25rem;
+  font-size: 1.22rem;
   margin: 0;
+}
+
+.news-hint {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.news-scroll-box {
+  max-height: 214px;
+  overflow-y: auto;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 6px 18px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.news-scroll-box::-webkit-scrollbar {
+  width: 6px;
+}
+
+.news-scroll-box::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.news-scroll-box::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+.news-scroll-box::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
 }
 
 .project-news-list {
@@ -482,17 +516,17 @@ a:hover {
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 7px;
+  gap: 2px;
 }
 
 .project-news-list li {
   display: grid;
-  grid-template-columns: 84px 1fr;
+  grid-template-columns: 88px 1fr;
   gap: 12px;
   align-items: baseline;
-  font-size: 0.9375rem;
-  padding: 5px 0;
-  border-bottom: 1px dashed rgba(194, 207, 226, 0.55);
+  font-size: 0.915rem;
+  padding: 8px 0;
+  border-bottom: 1px dashed rgba(194, 207, 226, 0.65);
 }
 
 .project-news-list li:last-child {
@@ -501,7 +535,7 @@ a:hover {
 
 .project-news-list time {
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--accent);
 }
@@ -509,31 +543,6 @@ a:hover {
 .project-news-list p {
   margin: 0;
   color: var(--ink-secondary);
-}
-
-.news-archive {
-  margin-top: 8px;
-}
-
-.news-archive summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--ink-secondary);
-  cursor: pointer;
-  padding: 4px 0;
-}
-
-.news-archive summary:hover {
-  color: var(--accent);
-}
-
-.news-archive[open] .project-news-list {
-  margin-top: 8px;
-  padding-top: 8px;
-  border-top: 1px solid var(--border);
 }
 
 /* Overview: Balanced Side-by-Side Media + Clean Abstract */

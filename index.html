@@ -57,10 +57,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="static/css/project.css?v=20261206e">
+    <link rel="stylesheet" href="static/css/project.css?v=20261206f">
 
-    <script defer src="static/js/table.js?v=20261206e"></script>
-    <script defer src="static/js/project.js?v=20261206e"></script>
+    <script defer src="static/js/table.js?v=20261206f"></script>
+    <script defer src="static/js/project.js?v=20261206f"></script>
 
     <script type="application/ld+json">
 {
@@ -273,15 +273,13 @@
             <div class="page-shell">
                 <div class="news-header">
                     <h2 class="project-heading" id="news-title">News</h2>
+                    <span class="news-hint">9 updates · scroll inside box</span>
                 </div>
-                <ol class="project-news-list">
-                    <li><time datetime="2026-11">2026.11</time><p>ACE Robotics reports <a href="https://arxiv.org/abs/2611.26519">ACE-Brain-0.7</a> results on 3,979 RoboBench questions with natural-language planning. <a href="#external-evaluations">See the evaluation</a>.</p></li>
-                    <li><time datetime="2026-09">2026.09</time><p>Li Auto reports <a href="https://arxiv.org/html/2609.24526#S6">ME-VLM</a> results on RoboBench.</p></li>
-                    <li><time datetime="2026-09">2026.09</time><p>ZTE reports <a href="https://arxiv.org/html/2609.19659#S4">EmbodiedMind</a> results on RoboBench task planning.</p></li>
-                </ol>
-                <details class="news-archive">
-                    <summary>Earlier updates (6)</summary>
+                <div class="news-scroll-box" tabindex="0" aria-label="RoboBench news updates">
                     <ol class="project-news-list">
+                        <li><time datetime="2026-11">2026.11</time><p>ACE Robotics reports <a href="https://arxiv.org/abs/2611.26519">ACE-Brain-0.7</a> results on 3,979 RoboBench questions with natural-language planning. <a href="#external-evaluations">See the evaluation</a>.</p></li>
+                        <li><time datetime="2026-09">2026.09</time><p>Li Auto reports <a href="https://arxiv.org/html/2609.24526#S6">ME-VLM</a> results on RoboBench.</p></li>
+                        <li><time datetime="2026-09">2026.09</time><p>ZTE reports <a href="https://arxiv.org/html/2609.19659#S4">EmbodiedMind</a> results on RoboBench task planning.</p></li>
                         <li><time datetime="2026-09">2026.09</time><p>The <a href="static/pdfs/robobench_eccv2026_poster.pdf">ECCV 2026 poster</a> is available on the <a href="https://eccv.ecva.net/virtual/2026/poster/4213">conference site</a>.</p></li>
                         <li><time datetime="2026-07">2026.07</time><p>Tencent reports <a href="https://github.com/Tencent-Hunyuan/HY-Embodied">HY-Embodied</a> results on RoboBench-MCQ and RoboBench-Planning.</p></li>
                         <li><time datetime="2026-07">2026.07</time><p>RoboBench was accepted to ECCV 2026. The <a href="#leaderboard">official leaderboard</a> reports results for 18 MLLMs.</p></li>
@@ -289,7 +287,7 @@
                         <li><time datetime="2025-10-23">2025.10.23</time><p>Released the <a href="https://huggingface.co/datasets/LeoFan01/RoboBench">dataset</a> and <a href="https://github.com/yulin-luo/RoboBench">evaluation code</a>.</p></li>
                         <li><time datetime="2025-10-21">2025.10.21</time><p>Released the <a href="https://arxiv.org/abs/2510.17801">paper</a>.</p></li>
                     </ol>
-                </details>
+                </div>
             </div>
         </section>
 
