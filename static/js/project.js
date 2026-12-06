@@ -1,4 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
+    // Lazy YouTube facade
     const play = document.querySelector(".video-play");
     if (play) {
         play.addEventListener("click", () => {
@@ -12,7 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // In-page figure viewer: show the cached preview at once, swap in the full-size original when it arrives.
+    // In-page figure viewer lightbox
     const figureLinks = [...document.querySelectorAll("a.overview-image")];
     if (figureLinks.length && window.HTMLDialogElement) {
         const viewer = document.createElement("dialog");
@@ -20,7 +21,9 @@ document.addEventListener("DOMContentLoaded", () => {
         viewer.setAttribute("aria-label", "Expanded figure");
         viewer.innerHTML = `
             <div class="figure-viewer-bar">
-                <button class="figure-viewer-btn" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+                <button class="figure-viewer-btn" type="button" data-close aria-label="Close">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                </button>
             </div>
             <div class="figure-viewer-stage"><img alt=""><span class="figure-viewer-spinner" aria-hidden="true"></span></div>`;
         document.body.append(viewer);
@@ -64,6 +67,37 @@ document.addEventListener("DOMContentLoaded", () => {
         image.addEventListener("click", () => stage.classList.toggle("zoomed"));
     }
 
+    // Interactive 5-dimension example explorer
+    const explorer = document.querySelector(".example-explorer");
+    if (explorer) {
+        const tabs = [...explorer.querySelectorAll(".example-tab")];
+        const panels = [...explorer.querySelectorAll(".example-panel")];
+        for (const tab of tabs) {
+            tab.addEventListener("click", () => {
+                const target = tab.dataset.example;
+                for (const t of tabs) {
+                    const selected = t === tab;
+                    t.classList.toggle("active", selected);
+                    t.setAttribute("aria-selected", String(selected));
+                }
+                for (const p of panels) {
+                    p.classList.toggle("active", p.dataset.example === target);
+                }
+            });
+        }
+        for (const btn of explorer.querySelectorAll(".gt-toggle")) {
+            btn.addEventListener("click", () => {
+                const panel = btn.closest(".example-panel");
+                if (!panel) return;
+                const revealed = panel.dataset.revealed === "true";
+                panel.dataset.revealed = String(!revealed);
+                btn.textContent = revealed ? "Reveal Ground Truth" : "Hide Ground Truth";
+                btn.setAttribute("aria-pressed", String(!revealed));
+            });
+        }
+    }
+
+    // Copy BibTeX
     const copy = document.getElementById("copy-bibtex");
     if (copy) {
         const code = document.getElementById("bibtex-code");
@@ -73,7 +107,7 @@ document.addEventListener("DOMContentLoaded", () => {
             try {
                 await navigator.clipboard.writeText(code.textContent);
                 clearTimeout(copyTimer);
-                copy.textContent = "Copied";
+                copy.textContent = "Copied!";
                 status.textContent = "BibTeX copied to clipboard.";
                 copyTimer = setTimeout(() => {
                     copyTimer = 0;
@@ -89,27 +123,14 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    const panels = [...document.querySelectorAll(".tab-content")];
-    const updateScrollCue = panel => {
-        panel.classList.toggle("can-scroll-right", panel.scrollLeft + panel.clientWidth < panel.scrollWidth - 2);
-    };
-    for (const panel of panels) {
-        panel.addEventListener("scroll", () => updateScrollCue(panel), { passive: true });
-    }
-    const updateAllCues = () => panels.forEach(updateScrollCue);
-    for (const tab of document.querySelectorAll(".tab-btn")) {
-        tab.addEventListener("click", () => requestAnimationFrame(updateAllCues));
-    }
-    window.addEventListener("resize", updateAllCues);
-    updateAllCues();
-
+    // Sticky nav scrollspy
     const links = [...document.querySelectorAll(".project-nav-links a[href^='#']")];
     const targets = links.map(link => document.querySelector(link.getAttribute("href")));
     const header = document.querySelector(".project-header");
     let frame = 0;
     const updateNav = () => {
         frame = 0;
-        const offset = header.offsetHeight + 40;
+        const offset = (header ? header.offsetHeight : 60) + 44;
         let current = -1;
         let nearest = -Infinity;
         targets.forEach((target, index) => {
