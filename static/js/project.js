@@ -27,14 +27,23 @@ document.addEventListener("DOMContentLoaded", () => {
         const stage = viewer.querySelector(".figure-viewer-stage");
         const image = viewer.querySelector("img");
         let token = 0;
+        let closeTimer = 0;
         const close = () => {
+            clearTimeout(closeTimer);
             viewer.classList.add("closing");
-            setTimeout(() => { viewer.classList.remove("closing"); viewer.close(); }, 160);
+            closeTimer = setTimeout(() => {
+                closeTimer = 0;
+                viewer.classList.remove("closing");
+                if (viewer.open) viewer.close();
+            }, 160);
         };
         for (const link of figureLinks) {
             link.addEventListener("click", event => {
                 if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
                 event.preventDefault();
+                clearTimeout(closeTimer);
+                closeTimer = 0;
+                viewer.classList.remove("closing");
                 const preview = link.querySelector("img");
                 const full = link.href;
                 const current = ++token;
@@ -42,7 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 image.alt = preview.alt;
                 stage.classList.remove("zoomed");
                 viewer.classList.add("loading");
-                viewer.showModal();
+                if (!viewer.open) viewer.showModal();
                 const loader = new Image();
                 loader.onload = () => { if (current === token) { image.src = full; viewer.classList.remove("loading"); } };
                 loader.onerror = () => { if (current === token) viewer.classList.remove("loading"); };
@@ -59,12 +68,17 @@ document.addEventListener("DOMContentLoaded", () => {
     if (copy) {
         const code = document.getElementById("bibtex-code");
         const status = document.getElementById("copy-status");
+        let copyTimer = 0;
         copy.addEventListener("click", async () => {
             try {
                 await navigator.clipboard.writeText(code.textContent);
+                clearTimeout(copyTimer);
                 copy.textContent = "Copied";
                 status.textContent = "BibTeX copied to clipboard.";
-                setTimeout(() => { copy.textContent = "Copy BibTeX"; }, 2500);
+                copyTimer = setTimeout(() => {
+                    copyTimer = 0;
+                    copy.textContent = "Copy BibTeX";
+                }, 2500);
             } catch {
                 const range = document.createRange();
                 range.selectNodeContents(code);

@@ -131,7 +131,10 @@
 .tab-content thead th { color: var(--ink); background: #edf2f8; font-weight: 700; }
 .tab-content thead tr:first-child th:first-child, .tab-content td:first-child { position: sticky; left: 0; z-index: 1; min-width: 145px; text-align: left !important; border-right: 1px solid #e7edf4; }
 .tab-content td:first-child { font-weight: 650; background: #fff; }
-.tab-content table tbody th { padding-block: 5px; text-align: left; color: var(--muted); background: #edf2f8; font-size: .77rem; }
+.tab-content table tbody th { position: sticky; left: 0; padding-block: 5px; text-align: left; color: var(--muted); background: #edf2f8; font-size: .77rem; }
+.tab-content table tbody th .group-label { display: inline-block; position: sticky; left: 7px; }
+.tab-content .table-footnote { position: sticky; left: 0; margin: 0; padding: 9px 12px; border-top: 1px solid #e7edf4; background: #fafbfe; color: var(--muted); font-size: .79rem; line-height: 1.5; }
+.tab-content .table-footnote strong { color: var(--ink); font-weight: 700; }
 .tab-content tbody tr:nth-child(odd) td { background: #f9fbfd; }
 .tab-content tbody tr:hover td { background: #edf3ff; }
 .tab-content tbody tr:last-child td { border-bottom: 0; }
