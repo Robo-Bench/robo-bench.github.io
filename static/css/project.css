@@ -179,8 +179,8 @@ a:hover {
 }
 
 .project-intro {
-  padding-top: 20px;
-  padding-bottom: 24px;
+  padding-top: 28px;
+  padding-bottom: 34px;
   text-align: center;
 }
 
@@ -206,9 +206,9 @@ a:hover {
 }
 
 .project-intro h1 {
-  margin: 8px 0 6px;
+  margin: 10px 0 8px;
   font-family: var(--font-display);
-  font-size: clamp(2.15rem, 4.4vw, 3.15rem);
+  font-size: clamp(2.25rem, 4.5vw, 3.25rem);
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.035em;
@@ -216,25 +216,26 @@ a:hover {
 }
 
 .project-subtitle {
-  max-width: 780px;
-  margin: 0 auto 14px;
+  max-width: 960px;
+  margin: 0 auto 18px;
   font-family: var(--font-display);
-  font-size: clamp(1.02rem, 1.8vw, 1.22rem);
+  font-size: clamp(1rem, 1.65vw, 1.18rem);
   font-weight: 500;
-  line-height: 1.38;
+  line-height: 1.4;
+  text-wrap: balance;
   color: var(--ink-secondary);
 }
 
 .project-authors {
   list-style: none;
   padding: 0;
-  margin: 0 auto 7px;
+  margin: 0 auto 10px;
   max-width: 960px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 3px 13px;
-  font-size: 0.9rem;
+  gap: 4px 14px;
+  font-size: 0.915rem;
   font-weight: 500;
   color: var(--ink);
 }
@@ -249,25 +250,25 @@ a:hover {
 .project-affiliations {
   list-style: none;
   padding: 0;
-  margin: 0 auto 4px;
+  margin: 0 auto 6px;
   max-width: 920px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 2px 15px;
-  font-size: 0.825rem;
+  gap: 3px 16px;
+  font-size: 0.835rem;
   color: var(--ink-secondary);
 }
 
 .author-roles {
-  margin: 0 0 11px;
-  font-size: 0.79rem;
+  margin: 0 0 16px;
+  font-size: 0.8rem;
   color: var(--ink-muted);
 }
 
 .affiliation-logos {
-  margin: 0 auto 15px;
-  max-width: min(630px, 100%);
+  margin: 0 auto 20px;
+  max-width: min(650px, 100%);
   opacity: 0.92;
 }
 
@@ -276,8 +277,8 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 9px;
-  margin-bottom: 10px;
+  gap: 10px;
+  margin-bottom: 12px;
 }
 
 .project-button {
@@ -340,10 +341,10 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 6px 18px;
-  font-size: 0.845rem;
+  gap: 6px 20px;
+  font-size: 0.855rem;
   font-weight: 500;
-  margin-bottom: 16px;
+  margin-bottom: 22px;
 }
 
 .project-secondary a {
