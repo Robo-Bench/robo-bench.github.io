@@ -57,10 +57,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="static/css/project.css?v=20261206c">
+    <link rel="stylesheet" href="static/css/project.css?v=20261206d">
 
-    <script defer src="static/js/table.js?v=20261206c"></script>
-    <script defer src="static/js/project.js?v=20261206c"></script>
+    <script defer src="static/js/table.js?v=20261206d"></script>
+    <script defer src="static/js/project.js?v=20261206d"></script>
 
     <script type="application/ld+json">
 {
@@ -323,7 +323,7 @@
 
                 <div class="abstract-panel" id="abstract" aria-labelledby="abstract-title">
                     <h2 id="abstract-title">Abstract</h2>
-                    <div class="abstract-columns">
+                    <div class="abstract-copy">
                         <p>Building robots that can perceive, reason, and act in dynamic, unstructured environments remains a core challenge. Recent embodied systems often adopt a dual-system paradigm, where System 2 handles high-level reasoning while System 1 executes low-level control. In this work, we refer to System 2 as the embodied brain, emphasizing its role as the cognitive core for reasoning and decision-making in manipulation tasks.</p>
                         <p>Given this role, systematic evaluation of the embodied brain is essential for advancing robotic intelligence. Yet existing benchmarks emphasize execution success, or, when targeting high-level reasoning, suffer from incomplete dimensions and limited task realism, offering only a partial picture of cognitive capability. To bridge this gap, we introduce RoboBench, a benchmark that systematically evaluates multimodal large language models (MLLMs) as embodied brains. Motivated by the distinct cognitive roles required across the full manipulation pipeline, RoboBench defines five dimensions—Instruction Comprehension, Perception Reasoning, Generalized Planning, Affordance Prediction, and Failure Analysis—spanning 14 capabilities, 25 tasks, and 6,092 QA pairs. To ensure realism, we curate datasets across diverse embodiments, attribute-rich objects, multi-view scenes, and memory-driven navigation, drawing from large-scale real robotic data and in&#8209;house collection.</p>
                         <p>For planning, RoboBench introduces an evaluation framework that uses an MLLM as a world simulator. It moves beyond symbolic matching to evaluate embodied feasibility by simulating whether predicted plans can achieve critical object-state changes under physical and visual constraints, enabling structured assessment of long-horizon reasoning.</p>
@@ -1587,28 +1587,59 @@
         <section class="project-band" id="vlm-vla-analysis" aria-labelledby="association-title">
             <div class="page-shell association">
                 <h2 class="project-heading" id="association-title">From benchmark scores to robot control</h2>
-                <p class="section-lead"><strong>Higher RoboBench perception and affordance scores strongly predict downstream VLA policy success.</strong> Across eight VLM backbones adapted to VLA policies, the strongest correlations (<i>r</i>) depend on the robot benchmark.</p>
+                <p class="section-lead"><strong>Higher RoboBench perception and affordance scores strongly predict downstream VLA policy success.</strong> Across eight VLM backbones adapted to VLA policies (PaliGemma-1/2, Qwen2.5-VL-3B/7B, Qwen3-VL-2B/4B/8B/30B-A3B), linear regressions show which embodied cognitive skills most strongly correlate with CALVIN and LIBERO-10 execution.</p>
                 <figure class="association-matrix">
                     <a class="overview-image" href="static/images/correlation_vla/robobench_to_vla_heatmap_horizontal_v8.png" aria-label="Open the full-size correlation matrix">
                         <img src="static/images/previews/correlation.webp" alt="Correlation heatmap for RoboBench scores and downstream robot control" width="1400" height="410" loading="lazy" decoding="async">
                     </a>
                 </figure>
-                <div class="association-grid">
-                    <article>
-                        <h3>CALVIN</h3>
-                        <dl class="finding-bars">
-                            <div><dt>Object-centric perception</dt><dd><meter min="0" max="1" value="0.884" aria-label="Object-centric perception">0.884</meter><span>0.884</span></dd></div>
-                            <div><dt>Scene-centric perception</dt><dd><meter min="0" max="1" value="0.833" aria-label="Scene-centric perception">0.833</meter><span>0.833</span></dd></div>
-                        </dl>
+                <div class="scatter-grid">
+                    <article class="scatter-card">
+                        <div class="scatter-card-head">
+                            <span class="scatter-bench calvin">CALVIN</span>
+                            <span class="zoom-hint">Click for full grid</span>
+                        </div>
+                        <h3>Object-centric perception</h3>
+                        <figure>
+                            <div class="scatter-stage">
+                                <a class="overview-image" href="static/images/correlation_vla/scatter-grid-perception.webp" aria-label="Open full perception reasoning linear regression grid">
+                                    <img src="static/images/correlation_vla/scatter-calvin-object.webp" alt="Linear regression scatter plot of RoboBench object-centric perception vs CALVIN VLA score (r = 0.884, p = 0.00355)" width="960" height="631" loading="lazy" decoding="async">
+                                </a>
+                            </div>
+                        </figure>
                     </article>
-                    <article>
-                        <h3>LIBERO-10</h3>
-                        <dl class="finding-bars">
-                            <div><dt>Static and dynamic affordance</dt><dd><meter min="0" max="1" value="0.677" aria-label="Static and dynamic affordance">0.677</meter><span>0.677</span></dd></div>
-                            <div><dt>Static affordance</dt><dd><meter min="0" max="1" value="0.617" aria-label="Static affordance">0.617</meter><span>0.617</span></dd></div>
-                        </dl>
+
+                    <article class="scatter-card">
+                        <div class="scatter-card-head">
+                            <span class="scatter-bench calvin">CALVIN</span>
+                            <span class="zoom-hint">Click for full grid</span>
+                        </div>
+                        <h3>Scene-centric perception</h3>
+                        <figure>
+                            <div class="scatter-stage">
+                                <a class="overview-image" href="static/images/correlation_vla/scatter-grid-perception.webp" aria-label="Open full perception reasoning linear regression grid">
+                                    <img src="static/images/correlation_vla/scatter-calvin-scene.webp" alt="Linear regression scatter plot of RoboBench scene-centric perception vs CALVIN VLA score (r = 0.833, p = 0.0103)" width="960" height="669" loading="lazy" decoding="async">
+                                </a>
+                            </div>
+                        </figure>
+                    </article>
+
+                    <article class="scatter-card">
+                        <div class="scatter-card-head">
+                            <span class="scatter-bench libero">LIBERO-10</span>
+                            <span class="zoom-hint">Click for full grid</span>
+                        </div>
+                        <h3>Static + dynamic affordance</h3>
+                        <figure>
+                            <div class="scatter-stage">
+                                <a class="overview-image" href="static/images/correlation_vla/scatter-grid-affordance.webp" aria-label="Open full affordance and failure analysis linear regression grid">
+                                    <img src="static/images/correlation_vla/scatter-libero-afford.webp" alt="Linear regression scatter plot of RoboBench static and dynamic affordance vs LIBERO-10 VLA score (r = 0.677, p = 0.0652)" width="960" height="697" loading="lazy" decoding="async">
+                                </a>
+                            </div>
+                        </figure>
                     </article>
                 </div>
+                <p class="section-note">Linear regression scatter plots from the paper supplementary material across 8 VLM backbones. Click any scatter plot to inspect all sub-dimension regressions.</p>
             </div>
         </section>
 
@@ -1657,10 +1688,6 @@
                         </dl>
                     </article>
                 </div>
-                <div class="finding-notes">
-                    <p><strong>Perception varies by task.</strong> The best model scores are <strong>82.28</strong> for functional attributes, <strong>53.62</strong> for robot-view recognition, and <strong>50.38</strong> for temporal grounding.</p>
-                    <p><strong>Planning generalization.</strong> Coordinating two arms, mobile manipulation, and handling unfamiliar objects remain challenging. Additional views help when the front view is occluded.</p>
-                </div>
             </div>
         </section>
 
@@ -1678,57 +1705,81 @@
                 </div>
                 <div class="evaluation-grid">
                     <article class="report-card">
-                        <div class="report-card-head">
-                            <p class="report-team">ACE Robotics</p>
-                            <span class="protocol-badge">3,979 QAs · NL Planning</span>
+                        <div class="report-card-body">
+                            <div class="report-card-head">
+                                <p class="report-team">ACE Robotics</p>
+                                <span class="protocol-badge">3,979 QAs · NL Planning</span>
+                            </div>
+                            <h3><a href="https://arxiv.org/abs/2611.26519">ACE-Brain-0.7</a></h3>
+                            <p class="report-setting">Q1 and Q2 use natural-language answers. Overall averages 3,979 questions with visual input.</p>
+                            <dl class="report-scores">
+                                <div><dt>Q1 · Task decomposition</dt><dd>67.7</dd></div>
+                                <div><dt>Q2 · Next subtask</dt><dd>52.1</dd></div>
+                                <div><dt>Q3 · Step completion</dt><dd>77.8</dd></div>
+                                <div class="report-total"><dt>RoboBench overall</dt><dd>67.4</dd></div>
+                            </dl>
                         </div>
-                        <h3><a href="https://arxiv.org/abs/2611.26519">ACE-Brain-0.7</a></h3>
-                        <p class="report-setting">Q1 and Q2 use natural-language answers. Overall averages 3,979 questions with visual input.</p>
-                        <dl class="report-scores">
-                            <div><dt>Q1 · Task decomposition</dt><dd>67.7</dd></div>
-                            <div><dt>Q2 · Next subtask</dt><dd>52.1</dd></div>
-                            <div><dt>Q3 · Step completion</dt><dd>77.8</dd></div>
-                            <div class="report-total"><dt>RoboBench overall</dt><dd>67.4</dd></div>
-                        </dl>
+                        <div class="report-card-footer">
+                            <span>arXiv:2611.26519</span>
+                            <a href="https://arxiv.org/abs/2611.26519">Read paper →</a>
+                        </div>
                     </article>
 
                     <article class="report-card">
-                        <div class="report-card-head">
-                            <p class="report-team">Li Auto</p>
-                            <span class="protocol-badge">4-Dimension Suite</span>
+                        <div class="report-card-body">
+                            <div class="report-card-head">
+                                <p class="report-team">Tencent</p>
+                                <span class="protocol-badge">MCQ + Planning</span>
+                            </div>
+                            <h3><a href="https://arxiv.org/html/2607.12894">HY-Embodied</a></h3>
+                            <p class="report-setting">Scores on RoboBench-MCQ and RoboBench-Planning across three model scales.</p>
+                            <table class="report-table" aria-label="HY-Embodied scores">
+                                <thead><tr><th scope="col">Model</th><th scope="col">MCQ</th><th scope="col">Planning</th></tr></thead>
+                                <tbody><tr><th scope="row">0.5 MoT-2B</th><td>49.2</td><td>54.2</td></tr><tr><th scope="row">0.5 A30B</th><td>62.8</td><td>59.3</td></tr><tr><th scope="row">VLM-1.0 A3B</th><td>61.2</td><td>54.9</td></tr></tbody>
+                            </table>
                         </div>
-                        <h3><a href="https://arxiv.org/html/2609.24526#S6">ME-VLM</a></h3>
-                        <p class="report-setting">Cognitive core of <a href="https://arxiv.org/html/2609.24271#S7">ME-Brain-1.0</a>. The 4B Error score is unavailable.</p>
-                        <table class="report-table" aria-label="ME-VLM scores">
-                            <thead><tr><th scope="col">Model</th><th scope="col">Planning</th><th scope="col">Perception</th><th scope="col">Affordance</th><th scope="col">Error</th></tr></thead>
-                            <tbody><tr><th scope="row">4B</th><td>40.1</td><td>41.8</td><td>47.0</td><td>—</td></tr><tr><th scope="row">35B-A3B</th><td>53.7</td><td>52.2</td><td>60.7</td><td>52.7</td></tr></tbody>
-                        </table>
+                        <div class="report-card-footer">
+                            <span>arXiv:2607.12894</span>
+                            <a href="https://arxiv.org/html/2607.12894">Read paper →</a>
+                        </div>
                     </article>
 
                     <article class="report-card">
-                        <div class="report-card-head">
-                            <p class="report-team">Tencent</p>
-                            <span class="protocol-badge">MCQ + Planning</span>
+                        <div class="report-card-body">
+                            <div class="report-card-head">
+                                <p class="report-team">Li Auto</p>
+                                <span class="protocol-badge">4-Dimension Suite</span>
+                            </div>
+                            <h3><a href="https://arxiv.org/html/2609.24526#S6">ME-VLM</a></h3>
+                            <p class="report-setting">Cognitive core of <a href="https://arxiv.org/html/2609.24271#S7">ME-Brain-1.0</a>. The 4B Error score is unavailable.</p>
+                            <table class="report-table" aria-label="ME-VLM scores">
+                                <thead><tr><th scope="col">Model</th><th scope="col">Planning</th><th scope="col">Perception</th><th scope="col">Affordance</th><th scope="col">Error</th></tr></thead>
+                                <tbody><tr><th scope="row">4B</th><td>40.1</td><td>41.8</td><td>47.0</td><td>—</td></tr><tr><th scope="row">35B-A3B</th><td>53.7</td><td>52.2</td><td>60.7</td><td>52.7</td></tr></tbody>
+                            </table>
                         </div>
-                        <h3><a href="https://arxiv.org/html/2607.12894">HY-Embodied</a></h3>
-                        <p class="report-setting">Scores on RoboBench-MCQ and RoboBench-Planning.</p>
-                        <table class="report-table" aria-label="HY-Embodied scores">
-                            <thead><tr><th scope="col">Model</th><th scope="col">MCQ</th><th scope="col">Planning</th></tr></thead>
-                            <tbody><tr><th scope="row">0.5 MoT-2B</th><td>49.2</td><td>54.2</td></tr><tr><th scope="row">0.5 A30B</th><td>62.8</td><td>59.3</td></tr><tr><th scope="row">VLM-1.0 A3B</th><td>61.2</td><td>54.9</td></tr></tbody>
-                        </table>
+                        <div class="report-card-footer">
+                            <span>arXiv:2609.24526</span>
+                            <a href="https://arxiv.org/html/2609.24526#S6">Read paper →</a>
+                        </div>
                     </article>
 
                     <article class="report-card">
-                        <div class="report-card-head">
-                            <p class="report-team">ZTE</p>
-                            <span class="protocol-badge">Task Planning</span>
+                        <div class="report-card-body">
+                            <div class="report-card-head">
+                                <p class="report-team">ZTE</p>
+                                <span class="protocol-badge">Task Planning</span>
+                            </div>
+                            <h3><a href="https://arxiv.org/html/2609.19659#S4">EmbodiedMind</a></h3>
+                            <p class="report-setting">Scores on the report’s RoboBench task-planning evaluation across two model sizes.</p>
+                            <dl class="report-scores">
+                                <div><dt>EmbodiedMind-8B</dt><dd>43.42</dd></div>
+                                <div><dt>EmbodiedMind-27B</dt><dd>53.57</dd></div>
+                            </dl>
                         </div>
-                        <h3><a href="https://arxiv.org/html/2609.19659#S4">EmbodiedMind</a></h3>
-                        <p class="report-setting">Scores on the report’s RoboBench task-planning evaluation.</p>
-                        <dl class="report-scores">
-                            <div><dt>EmbodiedMind-8B</dt><dd>43.42</dd></div>
-                            <div><dt>EmbodiedMind-27B</dt><dd>53.57</dd></div>
-                        </dl>
+                        <div class="report-card-footer">
+                            <span>arXiv:2609.19659</span>
+                            <a href="https://arxiv.org/html/2609.19659#S4">Read paper →</a>
+                        </div>
                     </article>
                 </div>
                 <p class="section-note">The linked reports also include comparison results for NVIDIA Cosmos, Xiaomi MiMo-Embodied, BAAI RoboBrain, and RynnBrain.</p>
@@ -1890,10 +1941,28 @@
                     </div>
                 </div>
 
-                <h3 class="methods-subheading">Evaluation pipelines &amp; demo case</h3>
-                <div class="pipeline-grid">
-                    <article class="pipeline-card">
-                        <h3>Dataset construction <span class="zoom-hint">Click diagram to zoom</span></h3>
+                <article class="demo-case-card" id="case-study">
+                    <figure>
+                        <div class="demo-case-stage">
+                            <a class="overview-image" href="static/images/demo_case/demo_case.png" aria-label="Open the full-size demo case">
+                                <img src="static/images/previews/demo-case.webp" alt="Sample RoboBench tasks across all five cognitive dimensions and 14 capabilities" width="1680" height="1193" loading="lazy" decoding="async">
+                            </a>
+                        </div>
+                    </figure>
+                    <div class="demo-case-copy">
+                        <h3>Complete demo case gallery</h3>
+                        <p>Visual overview of sample tasks spanning all five cognitive dimensions and 14 capabilities—from implicit instruction comprehension and egocentric perception to generalized planning, affordance prediction, and failure diagnosis.</p>
+                        <ul class="pipeline-chips">
+                            <li><b>5</b> Dimensions</li>
+                            <li><b>14</b> Capabilities</li>
+                            <li><b>Click figure</b> to inspect full resolution</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <h3 class="methods-subheading">Dataset &amp; evaluation pipelines</h3>
+                <div class="pipeline-stack">
+                    <article class="pipeline-row-card">
                         <figure>
                             <div class="pipeline-fig-stage">
                                 <a class="overview-image pipeline-preview" href="static/images/pipeline/pipeline.png" aria-label="Open the full-size dataset construction figure">
@@ -1901,27 +1970,29 @@
                                 </a>
                             </div>
                         </figure>
-                        <ol class="pipeline-chips">
-                            <li><b>1</b> Preprocessing</li>
-                            <li><b>2</b> Tool + human annotation</li>
-                            <li><b>3</b> Unified schema</li>
-                            <li><b>4</b> Auto QA</li>
-                        </ol>
-                        <p class="media-card-caption">Open-source and self-collected robot trajectories are annotated into a shared schema and rendered into binary, single-choice, and multi-step QA pairs.</p>
-                        <details class="figure-disclosure">
-                            <summary>Read per-dimension annotation details</summary>
-                            <ul class="dimension-list">
-                                <li><b>Instruction Comprehension:</b> pair explicit instructions with LLM-rewritten implicit variants to test intent understanding.</li>
-                                <li><b>Perception Reasoning:</b> use captioning/detection/segmentation tools to draft labels across robotic/object/scene/task views, then human-refine and standardize.</li>
-                                <li><b>Generalized Planning:</b> construct a planning pool from robot videos; VLMs produce step/timestamp summaries and metadata, mapped to function templates for Q1/Q2/Q3.</li>
-                                <li><b>Affordance Prediction:</b> sample key frames and annotate static (contact points), dynamic (trajectories), and mobile (base positions) affordances.</li>
-                                <li><b>Failure Analysis:</b> mine execution-level failures from real trials and synthesize planning-level errors by perturbing correct instructions.</li>
-                            </ul>
-                        </details>
+                        <div class="pipeline-row-copy">
+                            <h3>Dataset construction <span class="zoom-hint">Click to zoom</span></h3>
+                            <ol class="pipeline-chips">
+                                <li><b>1</b> Preprocessing</li>
+                                <li><b>2</b> Tool + human annotation</li>
+                                <li><b>3</b> Unified schema</li>
+                                <li><b>4</b> Auto QA</li>
+                            </ol>
+                            <p>Open-source and self-collected robot trajectories are annotated under one shared schema and rendered into binary, single-choice, and multi-step QA pairs across all five dimensions.</p>
+                            <details class="figure-disclosure">
+                                <summary>Per-dimension annotation details</summary>
+                                <ul class="dimension-list">
+                                    <li><b>Instruction Comprehension:</b> pair explicit instructions with LLM-rewritten implicit variants to test intent understanding.</li>
+                                    <li><b>Perception Reasoning:</b> use captioning/detection/segmentation tools to draft labels across robotic/object/scene/task views, then human-refine and standardize.</li>
+                                    <li><b>Generalized Planning:</b> construct a planning pool from robot videos; VLMs produce step/timestamp summaries and metadata, mapped to function templates for Q1/Q2/Q3.</li>
+                                    <li><b>Affordance Prediction:</b> sample key frames and annotate static (contact points), dynamic (trajectories), and mobile (base positions) affordances.</li>
+                                    <li><b>Failure Analysis:</b> mine execution-level failures from real trials and synthesize planning-level errors by perturbing correct instructions.</li>
+                                </ul>
+                            </details>
+                        </div>
                     </article>
 
-                    <article class="pipeline-card">
-                        <h3>Planning evaluation (DAG + World Simulator) <span class="zoom-hint">Click diagram to zoom</span></h3>
+                    <article class="pipeline-row-card">
                         <figure>
                             <div class="pipeline-fig-stage">
                                 <a class="overview-image pipeline-preview" href="static/images/eval_pipeline/eval_pipeline.png" aria-label="Open the full-size planning evaluation figure">
@@ -1929,40 +2000,17 @@
                                 </a>
                             </div>
                         </figure>
-                        <ul class="pipeline-chips">
-                            <li><b>Q1</b> Long-horizon rollout</li>
-                            <li><b>Q2</b> Next-step action</li>
-                            <li><b>Q3</b> Subtask state</li>
-                        </ul>
-                        <p class="media-card-caption">Each task is represented as a Directed Acyclic Graph (DAG) of parameterized atomic actions, evaluated for both structural alignment and embodied feasibility.</p>
-                        <details class="figure-disclosure">
-                            <summary>Read Q1–Q3 metric definitions</summary>
+                        <div class="pipeline-row-copy">
+                            <h3>Planning evaluation <span class="zoom-hint">Click to zoom</span></h3>
+                            <p>Each task is decomposed into parameterized atomic actions forming a Directed Acyclic Graph (DAG), evaluated by an MLLM world simulator for structural alignment and embodied feasibility.</p>
                             <ul class="q-list">
-                                <li><b>Q1</b><span><strong>Long-horizon planning.</strong> An MLLM-based world simulator assesses both NodeCorrectness (action alignment) and TaskCompletion (goal-state achievement) by simulating action rollouts under visual and physical constraints.</span></li>
-                                <li><b>Q2</b><span><strong>Next-step planning.</strong> Evaluates fine-grained step prediction by comparing skill, object, and parameter accuracy.</span></li>
+                                <li><b>Q1</b><span><strong>Long-horizon planning.</strong> Simulates rollouts under visual and physical constraints to score NodeCorrectness and TaskCompletion.</span></li>
+                                <li><b>Q2</b><span><strong>Next-step planning.</strong> Evaluates fine-grained step prediction across skill, object, and parameter accuracy.</span></li>
                                 <li><b>Q3</b><span><strong>Task state estimation.</strong> Measures binary correctness on whether a subtask has been completed.</span></li>
                             </ul>
-                        </details>
+                        </div>
                     </article>
                 </div>
-
-                <article class="demo-case-card" id="case-study">
-                    <figure>
-                        <div class="demo-case-stage">
-                            <a class="overview-image" href="static/images/demo_case/demo_case.png" aria-label="Open the full-size demo case">
-                                <img src="static/images/previews/demo-case.webp" alt="One robot scene with sample questions across five RoboBench dimensions" width="1680" height="1193" loading="lazy" decoding="async">
-                            </a>
-                        </div>
-                    </figure>
-                    <div class="demo-case-copy">
-                        <h3>Multi-dimension demo case</h3>
-                        <p>A single robotic manipulation scene evaluated simultaneously across perception reasoning, long-horizon and next-step planning, affordance localization, and failure diagnosis.</p>
-                        <ul class="pipeline-chips">
-                            <li><b>5</b> Dimensions in one scene</li>
-                            <li><b>Click figure</b> to inspect full resolution</li>
-                        </ul>
-                    </div>
-                </article>
             </div>
         </section>
 

@@ -708,12 +708,12 @@ a.overview-image:hover img {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 24px 28px;
+  padding: 24px 30px;
   box-shadow: var(--shadow-sm);
 }
 
 .abstract-panel h2 {
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 800;
@@ -721,20 +721,14 @@ a.overview-image:hover img {
   color: var(--ink);
 }
 
-.abstract-columns {
-  columns: 2 340px;
-  column-gap: 32px;
-}
-
-.abstract-columns p {
-  margin: 0 0 12px;
-  font-size: 0.935rem;
-  line-height: 1.64;
+.abstract-copy p {
+  margin: 0 0 11px;
+  font-size: 0.945rem;
+  line-height: 1.66;
   color: var(--ink-secondary);
-  break-inside: avoid;
 }
 
-.abstract-columns p:last-child {
+.abstract-copy p:last-child {
   margin-bottom: 0;
 }
 
@@ -1084,7 +1078,7 @@ th[aria-sort="ascending"] .sort-indicator {
 
 /* VLM -> VLA Association */
 .association-matrix {
-  margin: 0 0 22px;
+  margin: 0 0 20px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -1092,13 +1086,87 @@ th[aria-sort="ascending"] .sort-indicator {
   box-shadow: var(--shadow-sm);
 }
 
-.association-grid {
+.scatter-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
 }
 
-.association-grid article,
+.scatter-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.scatter-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.scatter-bench {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.scatter-bench.calvin {
+  background: #fef1ef;
+  color: #b43627;
+  border: 1px solid #f4c8c2;
+}
+
+.scatter-bench.libero {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid rgba(30, 70, 200, 0.22);
+}
+
+.scatter-card h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.scatter-card figure {
+  margin: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.scatter-stage {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scatter-stage img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
 .findings-grid article,
 .report-card {
   background: var(--surface);
@@ -1108,7 +1176,6 @@ th[aria-sort="ascending"] .sort-indicator {
   box-shadow: var(--shadow-sm);
 }
 
-.association-grid h3,
 .findings-grid h3 {
   margin: 0 0 8px;
   font-family: var(--font-display);
@@ -1219,17 +1286,38 @@ th[aria-sort="ascending"] .sort-indicator {
   color: var(--ink);
 }
 
-/* External Evaluations — Compact top-aligned cards with zero hollow gaps */
+/* External Evaluations — Equal-height rows with matched card volumes & subtle paper footer */
 .evaluation-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .report-card {
   display: flex;
   flex-direction: column;
+  height: 100%;
+}
+
+.report-card-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.81rem;
+  color: var(--ink-muted);
+}
+
+.report-card-footer a {
+  font-weight: 600;
+}
+
+.report-card-body {
+  margin-bottom: 14px;
 }
 
 .report-card-head {
@@ -1576,9 +1664,9 @@ th[aria-sort="ascending"] .sort-indicator {
   color: var(--ink-muted);
 }
 
-/* Visual-first Methods Pipeline Cards (Diagram + Chips + Collapsible Details) */
+/* Visual-first Methods & Demo Case (Full-width horizontal cards — zero height jitter) */
 .methods-subheading {
-  margin: 0 0 14px;
+  margin: 30px 0 14px;
   font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 800;
@@ -1586,35 +1674,24 @@ th[aria-sort="ascending"] .sort-indicator {
   color: var(--ink);
 }
 
-.pipeline-grid {
+.pipeline-stack {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
-  margin-bottom: 18px;
-  align-items: start;
 }
 
-.pipeline-card {
+.pipeline-row-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 18px 20px;
+  padding: 20px 22px;
   box-shadow: var(--shadow-sm);
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
 }
 
-.pipeline-card h3 {
-  margin: 0 0 12px;
-  font-family: var(--font-display);
-  font-size: 1.06rem;
-  font-weight: 700;
-  color: var(--ink);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.pipeline-card figure {
+.pipeline-row-card figure {
   margin: 0;
 }
 
@@ -1622,16 +1699,33 @@ th[aria-sort="ascending"] .sort-indicator {
   background: #ffffff;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 8px;
-  margin-bottom: 12px;
+  padding: 10px;
 }
 
 .pipeline-fig-stage img {
-  max-height: 260px;
+  max-height: 340px;
   width: auto;
   max-width: 100%;
   margin: 0 auto;
   object-fit: contain;
+}
+
+.pipeline-row-copy h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pipeline-row-copy > p {
+  margin: 0 0 12px;
+  font-size: 0.905rem;
+  color: var(--ink-secondary);
 }
 
 .pipeline-chips {
@@ -1662,14 +1756,15 @@ th[aria-sort="ascending"] .sort-indicator {
 }
 
 .demo-case-card {
+  margin-bottom: 8px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 18px 20px;
+  padding: 20px 22px;
   box-shadow: var(--shadow-sm);
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: 22px;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  gap: 24px;
   align-items: center;
 }
 
@@ -1916,17 +2011,13 @@ th[aria-sort="ascending"] .sort-indicator {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .overview-media-grid,
-  .association-grid,
+  .scatter-grid,
   .findings-grid,
-  .finding-notes,
   .evaluation-grid,
-  .pipeline-grid,
+  .pipeline-row-card,
   .demo-case-card,
   .example-panel.active {
     grid-template-columns: 1fr;
-  }
-  .abstract-columns {
-    columns: 1;
   }
 }
 
