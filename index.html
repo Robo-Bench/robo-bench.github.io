@@ -55,12 +55,12 @@
     <link rel="icon" type="image/webp" href="static/images/previews/robobench-mark.webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="static/css/project.css?v=20261206b">
+    <link rel="stylesheet" href="static/css/project.css?v=20261206c">
 
-    <script defer src="static/js/table.js?v=20261206b"></script>
-    <script defer src="static/js/project.js?v=20261206b"></script>
+    <script defer src="static/js/table.js?v=20261206c"></script>
+    <script defer src="static/js/project.js?v=20261206c"></script>
 
     <script type="application/ld+json">
 {
@@ -294,35 +294,41 @@
 
         <section class="project-band" id="overview" aria-labelledby="overview-title">
             <div class="page-shell">
-                <div class="overview-teaser-block">
-                    <h2 class="project-heading" id="overview-title">Benchmark overview</h2>
-                    <figure class="overview-figure">
-                        <a class="overview-image" href="static/images/teaser/teaser.png" aria-label="Open the full-size RoboBench overview">
-                            <img src="static/images/previews/overview.webp" alt="RoboBench task taxonomy, model performance, and links to downstream robot control" width="1920" height="1201" loading="lazy" decoding="async">
-                        </a>
-                        <figcaption>Five dimensions of embodied reasoning, model performance across tasks, and the association between RoboBench perception scores and CALVIN performance. Click to inspect full resolution.</figcaption>
-                    </figure>
+                <div class="overview-media-grid">
+                    <article id="intro-video" class="media-showcase-card" aria-labelledby="video-title">
+                        <h2 id="video-title">Introduction video <span class="zoom-hint">YouTube</span></h2>
+                        <div class="video-stage">
+                            <div class="publication-video video-facade">
+                                <button class="video-play" type="button" data-youtube="_W3FSK75IRQ" aria-label="Play the RoboBench introduction video">
+                                    <img src="static/images/previews/intro-video.webp" alt="RoboBench introduction video preview" width="1280" height="720" decoding="async">
+                                    <span class="video-play-icon" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+                        <p class="media-card-caption">3-minute walkthrough of RoboBench tasks, DAG planning evaluation, and VLM→VLA correlation. <a href="https://www.youtube.com/watch?v=_W3FSK75IRQ">Watch on YouTube</a>.</p>
+                    </article>
+
+                    <article class="media-showcase-card" aria-labelledby="overview-title">
+                        <h2 id="overview-title">Benchmark overview <span class="zoom-hint">Click to zoom</span></h2>
+                        <figure class="overview-figure">
+                            <div class="overview-figure-stage">
+                                <a class="overview-image" href="static/images/teaser/teaser.png" aria-label="Open the full-size RoboBench overview">
+                                    <img src="static/images/previews/overview.webp" alt="RoboBench task taxonomy, model performance, and links to downstream robot control" width="1920" height="1201" decoding="async">
+                                </a>
+                            </div>
+                            <figcaption>Five dimensions of embodied reasoning, model performance across tasks, and the association between RoboBench perception scores and CALVIN performance.</figcaption>
+                        </figure>
+                    </article>
                 </div>
 
-                <div class="overview-split" id="abstract">
-                    <div class="abstract-copy">
-                        <h3 class="project-heading" id="abstract-title" style="font-size: 1.35rem;">Abstract</h3>
+                <div class="abstract-panel" id="abstract" aria-labelledby="abstract-title">
+                    <h2 id="abstract-title">Abstract</h2>
+                    <div class="abstract-columns">
                         <p>Building robots that can perceive, reason, and act in dynamic, unstructured environments remains a core challenge. Recent embodied systems often adopt a dual-system paradigm, where System 2 handles high-level reasoning while System 1 executes low-level control. In this work, we refer to System 2 as the embodied brain, emphasizing its role as the cognitive core for reasoning and decision-making in manipulation tasks.</p>
                         <p>Given this role, systematic evaluation of the embodied brain is essential for advancing robotic intelligence. Yet existing benchmarks emphasize execution success, or, when targeting high-level reasoning, suffer from incomplete dimensions and limited task realism, offering only a partial picture of cognitive capability. To bridge this gap, we introduce RoboBench, a benchmark that systematically evaluates multimodal large language models (MLLMs) as embodied brains. Motivated by the distinct cognitive roles required across the full manipulation pipeline, RoboBench defines five dimensions—Instruction Comprehension, Perception Reasoning, Generalized Planning, Affordance Prediction, and Failure Analysis—spanning 14 capabilities, 25 tasks, and 6,092 QA pairs. To ensure realism, we curate datasets across diverse embodiments, attribute-rich objects, multi-view scenes, and memory-driven navigation, drawing from large-scale real robotic data and in&#8209;house collection.</p>
                         <p>For planning, RoboBench introduces an evaluation framework that uses an MLLM as a world simulator. It moves beyond symbolic matching to evaluate embodied feasibility by simulating whether predicted plans can achieve critical object-state changes under physical and visual constraints, enabling structured assessment of long-horizon reasoning.</p>
                         <p>Experiments on 18 state-of-the-art MLLMs reveal persistent limitations: difficulties with implicit instruction comprehension, spatiotemporal reasoning, cross-scenario planning, fine-grained affordance understanding, and execution failure diagnosis. We further analyze how embodied cognitive abilities relate to downstream robotic control. RoboBench provides a comprehensive scaffold to quantify high-level cognition, clarify the role of the embodied brain, and inform the development of next-generation MLLMs for more robust robotic intelligence.</p>
                     </div>
-
-                    <aside id="intro-video" class="video-card" aria-labelledby="video-title">
-                        <h3 id="video-title">Introduction video</h3>
-                        <div class="publication-video video-facade">
-                            <button class="video-play" type="button" data-youtube="_W3FSK75IRQ" aria-label="Play the RoboBench introduction video">
-                                <img src="static/images/previews/intro-video.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
-                                <span class="video-play-icon" aria-hidden="true"></span>
-                            </button>
-                        </div>
-                        <p class="section-note">3-minute walkthrough of RoboBench tasks, DAG planning evaluation, and VLM→VLA correlation. <a href="https://www.youtube.com/watch?v=_W3FSK75IRQ">Watch on YouTube</a>.</p>
-                    </aside>
                 </div>
             </div>
         </section>
@@ -332,7 +338,7 @@
                 <div class="section-heading">
                     <div>
                         <h2 class="project-heading" id="leaderboard-title">ECCV 2026 Leaderboard</h2>
-                        <p>18 evaluated models, plus human and text-only references. Sort scores within each model group. <span class="score-legend"><strong>Bold</strong>: best model score; <u>underlined</u>: second best.</span></p>
+                        <p>18 evaluated models, plus human and text-only references. Sort scores within each model group. <span class="score-legend"><span class="legend-best">Bold</span> best model score; <span class="legend-second">underlined</span> second best.</span></p>
                     </div>
                     <div class="section-actions">
                         <a class="project-button subtle" href="https://huggingface.co/datasets/lyl010221-pku/RoboBench-Results">Official Results</a>
@@ -359,7 +365,7 @@
                         </div>
                         <div class="leaderboard-search-wrap">
                             <label class="visually-hidden" for="leaderboard-search">Filter models by name</label>
-                            <input id="leaderboard-search" class="leaderboard-search" type="search" placeholder="Filter models (e.g. Gemini, Qwen)…" autocomplete="off">
+                            <input id="leaderboard-search" class="leaderboard-search" type="search" placeholder="Search models…" autocomplete="off">
                             <button id="leaderboard-search-clear" class="search-clear" type="button" aria-label="Clear model filter">×</button>
                         </div>
                     </div>
@@ -1884,67 +1890,79 @@
                     </div>
                 </div>
 
-                <div class="media-grid">
-                    <article id="case-study">
-                        <h3>Demo case</h3>
+                <h3 class="methods-subheading">Evaluation pipelines &amp; demo case</h3>
+                <div class="pipeline-grid">
+                    <article class="pipeline-card">
+                        <h3>Dataset construction <span class="zoom-hint">Click diagram to zoom</span></h3>
                         <figure>
-                            <a class="overview-image" href="static/images/demo_case/demo_case.png" aria-label="Open the full-size demo case">
-                                <img src="static/images/previews/demo-case.webp" alt="One robot scene with sample questions across five RoboBench dimensions" width="1680" height="1193" loading="lazy" decoding="async">
-                            </a>
-                            <figcaption>Example questions on perception, planning, affordance, and failure diagnosis from one robot scene.</figcaption>
+                            <div class="pipeline-fig-stage">
+                                <a class="overview-image pipeline-preview" href="static/images/pipeline/pipeline.png" aria-label="Open the full-size dataset construction figure">
+                                    <img src="static/images/previews/dataset.webp" alt="RoboBench data sources, annotation, shared schema, and QA generation" width="1400" height="636" loading="lazy" decoding="async">
+                                </a>
+                            </div>
                         </figure>
+                        <ol class="pipeline-chips">
+                            <li><b>1</b> Preprocessing</li>
+                            <li><b>2</b> Tool + human annotation</li>
+                            <li><b>3</b> Unified schema</li>
+                            <li><b>4</b> Auto QA</li>
+                        </ol>
+                        <p class="media-card-caption">Open-source and self-collected robot trajectories are annotated into a shared schema and rendered into binary, single-choice, and multi-step QA pairs.</p>
+                        <details class="figure-disclosure">
+                            <summary>Read per-dimension annotation details</summary>
+                            <ul class="dimension-list">
+                                <li><b>Instruction Comprehension:</b> pair explicit instructions with LLM-rewritten implicit variants to test intent understanding.</li>
+                                <li><b>Perception Reasoning:</b> use captioning/detection/segmentation tools to draft labels across robotic/object/scene/task views, then human-refine and standardize.</li>
+                                <li><b>Generalized Planning:</b> construct a planning pool from robot videos; VLMs produce step/timestamp summaries and metadata, mapped to function templates for Q1/Q2/Q3.</li>
+                                <li><b>Affordance Prediction:</b> sample key frames and annotate static (contact points), dynamic (trajectories), and mobile (base positions) affordances.</li>
+                                <li><b>Failure Analysis:</b> mine execution-level failures from real trials and synthesize planning-level errors by perturbing correct instructions.</li>
+                            </ul>
+                        </details>
                     </article>
-                    <article>
-                        <h3>Dataset construction</h3>
+
+                    <article class="pipeline-card">
+                        <h3>Planning evaluation (DAG + World Simulator) <span class="zoom-hint">Click diagram to zoom</span></h3>
                         <figure>
-                            <a class="overview-image pipeline-preview" href="static/images/pipeline/pipeline.png" aria-label="Open the full-size dataset construction figure">
-                                <img src="static/images/previews/dataset.webp" alt="RoboBench data sources, annotation, shared schema, and QA generation" width="1400" height="636" loading="lazy" decoding="async">
-                            </a>
-                            <figcaption>Robot data are processed and annotated, then converted into a shared schema for question and answer generation.</figcaption>
+                            <div class="pipeline-fig-stage">
+                                <a class="overview-image pipeline-preview" href="static/images/eval_pipeline/eval_pipeline.png" aria-label="Open the full-size planning evaluation figure">
+                                    <img src="static/images/previews/planning.webp" alt="Directed acyclic action graph and RoboBench planning evaluation" width="1400" height="763" loading="lazy" decoding="async">
+                                </a>
+                            </div>
                         </figure>
-                    </article>
-                    <article>
-                        <h3>Planning evaluation</h3>
-                        <figure>
-                            <a class="overview-image pipeline-preview" href="static/images/eval_pipeline/eval_pipeline.png" aria-label="Open the full-size planning evaluation figure">
-                                <img src="static/images/previews/planning.webp" alt="Directed acyclic action graph and RoboBench planning evaluation" width="1400" height="763" loading="lazy" decoding="async">
-                            </a>
-                            <figcaption>Q1 checks action alignment and goal completion with a world simulator. Q2 scores the next action. Q3 checks whether a subtask is complete.</figcaption>
-                        </figure>
+                        <ul class="pipeline-chips">
+                            <li><b>Q1</b> Long-horizon rollout</li>
+                            <li><b>Q2</b> Next-step action</li>
+                            <li><b>Q3</b> Subtask state</li>
+                        </ul>
+                        <p class="media-card-caption">Each task is represented as a Directed Acyclic Graph (DAG) of parameterized atomic actions, evaluated for both structural alignment and embodied feasibility.</p>
+                        <details class="figure-disclosure">
+                            <summary>Read Q1–Q3 metric definitions</summary>
+                            <ul class="q-list">
+                                <li><b>Q1</b><span><strong>Long-horizon planning.</strong> An MLLM-based world simulator assesses both NodeCorrectness (action alignment) and TaskCompletion (goal-state achievement) by simulating action rollouts under visual and physical constraints.</span></li>
+                                <li><b>Q2</b><span><strong>Next-step planning.</strong> Evaluates fine-grained step prediction by comparing skill, object, and parameter accuracy.</span></li>
+                                <li><b>Q3</b><span><strong>Task state estimation.</strong> Measures binary correctness on whether a subtask has been completed.</span></li>
+                            </ul>
+                        </details>
                     </article>
                 </div>
 
-                <div class="method-details">
-                    <details class="figure-disclosure media-description" open>
-                        <summary>Dataset annotations</summary>
-                        <p>RoboBench integrates open-source and self-collected robot data under a shared process:</p>
-                        <ol class="process-steps">
-                            <li>Preprocessing</li>
-                            <li>Tool-assisted + human-in-the-loop annotation</li>
-                            <li>Unified schema</li>
-                            <li>Auto-generated QA</li>
-                        </ol>
-                        <p>It builds datasets for five dimensions:</p>
-                        <ul class="dimension-list">
-                            <li><b>Instruction Comprehension:</b> pair explicit instructions with LLM-rewritten implicit variants to test intent understanding.</li>
-                            <li><b>Perception Reasoning:</b> use captioning/detection/segmentation tools to draft labels across robotic/object/scene/task views, then human-refine and standardize.</li>
-                            <li><b>Generalized Planning:</b> construct a planning pool from robot videos; VLMs produce step/timestamp summaries and metadata, which are mapped to function templates to support Q1/Q2/Q3 evaluations.</li>
-                            <li><b>Affordance Prediction:</b> sample key frames and annotate static (contact points), dynamic (trajectories), and mobile (base positions) affordances.</li>
-                            <li><b>Failure Analysis:</b> mine execution-level failures from real trials and synthesize planning-level errors by perturbing correct instructions.</li>
+                <article class="demo-case-card" id="case-study">
+                    <figure>
+                        <div class="demo-case-stage">
+                            <a class="overview-image" href="static/images/demo_case/demo_case.png" aria-label="Open the full-size demo case">
+                                <img src="static/images/previews/demo-case.webp" alt="One robot scene with sample questions across five RoboBench dimensions" width="1680" height="1193" loading="lazy" decoding="async">
+                            </a>
+                        </div>
+                    </figure>
+                    <div class="demo-case-copy">
+                        <h3>Multi-dimension demo case</h3>
+                        <p>A single robotic manipulation scene evaluated simultaneously across perception reasoning, long-horizon and next-step planning, affordance localization, and failure diagnosis.</p>
+                        <ul class="pipeline-chips">
+                            <li><b>5</b> Dimensions in one scene</li>
+                            <li><b>Click figure</b> to inspect full resolution</li>
                         </ul>
-                        <p>All outputs follow one schema and are rendered into binary, single-choice, and multi-step multiple-choice QA formats for open- and closed-source MLLMs.</p>
-                    </details>
-                    <details class="figure-disclosure media-description" open>
-                        <summary>Planning metrics</summary>
-                        <p>Evaluation of the planning dimension (Q1–Q3). Each task is decomposed into a sequence of parameterized atomic actions forming a Directed Acyclic Graph (DAG) that encodes causal and temporal dependencies.</p>
-                        <ul class="q-list">
-                            <li><b>Q1</b><span><strong>Long-horizon planning.</strong> An MLLM-based world simulator assesses both NodeCorrectness (action alignment) and TaskCompletion (goal-state achievement) by simulating action rollouts under visual and physical constraints.</span></li>
-                            <li><b>Q2</b><span><strong>Next-step planning.</strong> Evaluates fine-grained step prediction by comparing skill, object, and parameter accuracy.</span></li>
-                            <li><b>Q3</b><span><strong>Task state estimation.</strong> Measures binary correctness on whether a subtask has been completed.</span></li>
-                        </ul>
-                        <p>Together, the pipeline provides a unified, interpretable framework for assessing structural correctness and embodied feasibility in planning.</p>
-                    </details>
-                </div>
+                    </div>
+                </article>
             </div>
         </section>
 

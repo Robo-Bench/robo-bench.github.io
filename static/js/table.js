@@ -140,12 +140,12 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Apply subtle tonal heat shading to Avg cells based on score (0-100)
+    // Apply gentle tonal heat shading to Avg cells based on score (0-100)
     for (const cell of board.querySelectorAll("tbody td.avg-col")) {
         const val = Number.parseFloat(cell.textContent);
         if (Number.isFinite(val)) {
             const clamped = Math.max(0, Math.min(100, val));
-            const alpha = (0.02 + (clamped / 100) * 0.14).toFixed(3);
+            const alpha = (0.012 + (clamped / 100) * 0.06).toFixed(3);
             cell.style.setProperty("--heat", alpha);
         }
     }
