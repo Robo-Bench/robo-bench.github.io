@@ -67,24 +67,50 @@ document.addEventListener("DOMContentLoaded", () => {
         image.addEventListener("click", () => stage.classList.toggle("zoomed"));
     }
 
-    // Interactive 5-dimension example explorer
+    // Interactive 5-dimension x 3-sample example explorer
     const explorer = document.querySelector(".example-explorer");
     if (explorer) {
-        const tabs = [...explorer.querySelectorAll(".example-tab")];
-        const panels = [...explorer.querySelectorAll(".example-panel")];
-        for (const tab of tabs) {
+        const dimTabs = [...explorer.querySelectorAll(".example-tab")];
+        const dimGroups = [...explorer.querySelectorAll(".example-dim-group")];
+
+        for (const tab of dimTabs) {
             tab.addEventListener("click", () => {
-                const target = tab.dataset.example;
-                for (const t of tabs) {
+                const target = tab.dataset.dim;
+                for (const t of dimTabs) {
                     const selected = t === tab;
                     t.classList.toggle("active", selected);
                     t.setAttribute("aria-selected", String(selected));
                 }
-                for (const p of panels) {
-                    p.classList.toggle("active", p.dataset.example === target);
+                for (const g of dimGroups) {
+                    g.classList.toggle("active", g.dataset.dim === target);
                 }
             });
         }
+
+        for (const group of dimGroups) {
+            const subtabs = [...group.querySelectorAll(".example-subtab")];
+            const panels = [...group.querySelectorAll(".example-panel")];
+            const countEl = group.querySelector(".pager-count");
+            let idx = 0;
+
+            const showIdx = nextIdx => {
+                idx = (nextIdx + panels.length) % panels.length;
+                subtabs.forEach((b, i) => {
+                    const active = i === idx;
+                    b.classList.toggle("active", active);
+                    b.setAttribute("aria-selected", String(active));
+                });
+                panels.forEach((p, i) => p.classList.toggle("active", i === idx));
+                if (countEl) countEl.textContent = `${idx + 1} / ${panels.length}`;
+            };
+
+            subtabs.forEach((btn, i) => btn.addEventListener("click", () => showIdx(i)));
+            const prevBtn = group.querySelector("[data-pager='prev']");
+            const nextBtn = group.querySelector("[data-pager='next']");
+            if (prevBtn) prevBtn.addEventListener("click", () => showIdx(idx - 1));
+            if (nextBtn) nextBtn.addEventListener("click", () => showIdx(idx + 1));
+        }
+
         for (const btn of explorer.querySelectorAll(".gt-toggle")) {
             btn.addEventListener("click", () => {
                 const panel = btn.closest(".example-panel");
