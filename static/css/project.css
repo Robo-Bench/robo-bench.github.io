@@ -1310,6 +1310,16 @@ th[aria-sort="ascending"] .sort-indicator {
   height: 100%;
 }
 
+.report-card-featured {
+  grid-column: 1 / -1;
+  border-left: 3px solid var(--accent);
+}
+
+.report-card-featured .report-setting {
+  margin-bottom: 0;
+  max-width: 920px;
+}
+
 .report-card-footer {
   margin-top: auto;
   padding-top: 12px;
